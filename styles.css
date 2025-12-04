@@ -1,0 +1,231 @@
+/* Font face declaration for Chinese Shangai font by Nirmana Visual
+ * To use this font:
+ * 1. Download the Chinese Shangai font from dafont.com or MyFonts
+ * 2. Place the font file (e.g., ChineseShangai-DemoVersion-Regular.ttf) in the 'fonts' folder
+ * 3. Update the src URL below to match your font file name
+ */
+@font-face {
+    font-family: 'ChineseShangai';
+    src: url('fonts/ChineseShangai-DemoVersion-Regular.ttf') format('truetype'),
+         url('fonts/ChineseShangai.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap; /* Improves loading performance */
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'ChineseShangai', 'Noto Serif SC', 'Ma Shan Zheng', serif;
+    background: #15570B; /* Dark green background */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Main game container - centers content and provides background */
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 1200px;
+    width: 100%;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+/* Header section styling */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(240, 240, 240, 0.3);
+}
+
+.game-header h1 {
+    color: #f0f0f0;
+    font-size: 2em;
+    font-family: 'ChineseShangai', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+    font-weight: 400;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Stopwatch container - displays elapsed time */
+.stopwatch-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stopwatch-label {
+    font-weight: bold;
+    color: #f0f0f0;
+    font-family: 'ChineseShangai', 'Noto Serif SC', serif;
+}
+
+.stopwatch-display {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffd700;
+    font-family: 'ChineseShangai', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+    min-width: 80px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Game status display */
+.game-status {
+    font-size: 1.1em;
+    color: #f0f0f0;
+    font-weight: 500;
+    font-family: 'ChineseShangai', 'Noto Serif SC', serif;
+}
+
+/* Pyramid container - uses CSS Grid to arrange tiles in classic mahjong layout */
+.pyramid-container {
+    display: grid;
+    min-height: 600px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    position: relative;
+    gap: 2px;
+    /* Grid template will be set dynamically in JavaScript */
+}
+
+/* Individual tile styling */
+.tile {
+    width: 100%;
+    height: 100%;
+    min-width: 50px;
+    min-height: 70px;
+    max-width: 80px;
+    max-height: 100px;
+    background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 0.85em;
+    font-weight: bold;
+    font-family: 'ChineseShangai', 'Noto Serif SC', 'Ma Shan Zheng', serif;
+    color: #333;
+    aspect-ratio: 4/5;
+}
+
+/* Hover effect for tiles */
+.tile:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Lifted state - tile is raised up when clicked */
+.tile.lifted {
+    transform: translateY(-15px);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+    border-color: #667eea;
+    z-index: 10;
+    background: linear-gradient(135deg, #fff 0%, #e8f0ff 100%);
+}
+
+/* Blocked tile - cannot be clicked (has tiles above it) */
+.tile.blocked {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%);
+}
+
+.tile.blocked:hover {
+    transform: none;
+    border-color: #ddd;
+}
+
+/* Ion tile styling - distinguishes ion tiles from name tiles */
+.tile.ion-tile {
+    background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+}
+
+.tile.ion-tile.lifted {
+    background: linear-gradient(135deg, #fff5e6 0%, #ffd9b3 100%);
+}
+
+/* Name tile styling - distinguishes compound name tiles */
+.tile.name-tile {
+    background: linear-gradient(135deg, #e6f3ff 0%, #cce6ff 100%);
+    font-size: 0.75em;
+    padding: 5px;
+    text-align: center;
+}
+
+.tile.name-tile.lifted {
+    background: linear-gradient(135deg, #e6f3ff 0%, #b3d9ff 100%);
+}
+
+/* Controls section */
+.controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* Restart button styling */
+.restart-button {
+    padding: 12px 30px;
+    font-size: 1.1em;
+    background: #8B4513;
+    color: #ffd700;
+    border: 2px solid #654321;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'ChineseShangai', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+    font-weight: 400;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.restart-button:hover {
+    background: #A0522D;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transform: translateY(-1px);
+}
+
+.restart-button:active {
+    transform: scale(0.98);
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .game-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .tile {
+        width: 60px;
+        height: 75px;
+        font-size: 0.75em;
+    }
+    
+    .tile.name-tile {
+        font-size: 0.65em;
+    }
+}
+

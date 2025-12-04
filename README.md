@@ -1,61 +1,50 @@
 # Chemical Mahjong Matching Game
 
-A Mahjong-style matching game where players match chemical compounds. Features ionic and covalent compounds with three difficulty levels.
+A web-based Mahjong solitaire game where players match ionic compound components (ions and compound names) to clear the board.
+
+## Game Rules
+
+1. **Pyramid Layout**: Tiles are arranged in a pyramid format with overlapping layers
+2. **Free Tiles**: Only tiles with no tiles above them can be clicked
+3. **Lifting Tiles**: Click a free tile to lift it up
+4. **Matching**: To match and remove tiles:
+   - Lift all required ions for a compound with exact counts
+   - Lift the corresponding compound name tile
+   - All matched tiles disappear together
+5. **Win Condition**: Clear all tiles from the board
 
 ## Features
 
-- **Ionic Compounds**: Match oppositely charged ions to form compounds, then match with names (including Stock system for transition metals)
-- **Covalent Compounds**: Select element tiles to form compounds, then match with names
-- **Mixed Mode**: Play with both ionic and covalent compounds
-- **Three Difficulty Levels**: Easy, Medium, and Hard with increasing complexity
-- **Stock System**: Uses Stock nomenclature for transition metals (e.g., iron(II), iron(III))
-- **Periodic Table Reference**: Quick reference for common ion charges
-- **Mahjong Layout**: Classic pyramid layout with free tile detection
+- 40+ AP Chemistry ionic compounds
+- Support for polyatomic ions (NO₃⁻, SO₄²⁻, CO₃²⁻, etc.)
+- Stopwatch timer (starts on first click, stops on win)
+- Visual feedback for lifted and blocked tiles
+- Responsive design
 
 ## Setup
 
-### Backend
+1. Open `index.html` in a web browser
+2. No build process or dependencies required (pure vanilla JavaScript)
 
-```bash
-cd backend
-npm install
-npm run dev
-```
+## File Structure
 
-The backend will:
-- Create SQLite database on first run
-- Seed with initial compounds
-- Run on http://localhost:5000
+- `index.html` - Main HTML structure
+- `styles.css` - Styling and animations
+- `game.js` - Core game logic
+- `compounds.js` - Compound database with ion breakdowns
+- `README.md` - This file
 
-### Frontend
+## How to Play
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+1. Click on free tiles (not grayed out) to lift them
+2. Match all ions for a compound with the compound name tile
+3. Matched tiles will disappear automatically
+4. Continue until all tiles are cleared
 
-The frontend will run on http://localhost:3000
+## Technical Notes
 
-## Database
-
-The SQLite database (`backend/compounds.db`) contains:
-- `ionic_compounds`: Ionic compounds with Stock names
-- `covalent_compounds`: Covalent compounds with rarity
-- `common_ions`: Ions for auto-generation
-- `common_elements`: Elements for covalent generation
-
-You can edit the database externally and reload compounds.
-
-## Game Modes
-
-- **Ionic**: Match ions by charge to form compounds
-- **Covalent**: Select element tiles to form compounds
-- **Mixed**: Both types in one game
-
-## Difficulty Levels
-
-- **Easy**: Simple compounds, 2-3 layers, ~30-40 tiles
-- **Medium**: Moderate complexity, 3-4 layers, ~50-70 tiles
-- **Hard**: Complex compounds including AP Chem challenges, 4-5 layers, ~80-100 tiles
+- Uses Unicode superscript for ion charges (Na⁺, Cl⁻, SO₄²⁻)
+- Pure vanilla JavaScript (no frameworks)
+- CSS Grid/Flexbox for layout
+- Event delegation for tile clicks
 

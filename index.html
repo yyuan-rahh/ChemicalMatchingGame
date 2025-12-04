@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemical Mahjong Matching Game</title>
+    <!-- Import oriental/exotic fonts from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main game container -->
+    <div class="game-container">
+        <!-- Header section with title, stopwatch, and game status -->
+        <header class="game-header">
+            <h1>Chemical Mahjong</h1>
+            
+            <!-- Stopwatch display - shows elapsed time in MM:SS format -->
+            <div class="stopwatch-container">
+                <span class="stopwatch-label">Time:</span>
+                <span id="stopwatch" class="stopwatch-display">00:00</span>
+            </div>
+            
+            <!-- Game status display (e.g., "Playing", "Won!", etc.) -->
+            <div class="game-status" id="gameStatus">Ready to play</div>
+        </header>
+
+        <!-- Pyramid container - holds all the mahjong tiles arranged in pyramid layout -->
+        <div class="pyramid-container" id="pyramidContainer">
+            <!-- Tiles will be dynamically generated here by JavaScript -->
+        </div>
+
+        <!-- Control buttons -->
+        <div class="controls">
+            <!-- Restart button - resets the game and regenerates pyramid -->
+            <button id="restartButton" class="restart-button">Restart Game</button>
+        </div>
+    </div>
+
+    <!-- Load compound data first -->
+    <script src="compounds.js"></script>
+    <!-- Then load game logic -->
+    <script src="game.js"></script>
+</body>
+</html>
+
